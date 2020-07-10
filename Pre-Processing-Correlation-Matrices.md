@@ -1,0 +1,67 @@
+# Pre-Processing O/E Correlation Matrices
+
+When performing compartment analysis on Hi-C datasets, the first step is to obtain O/E correlation matrices. dcHiC uses dense tab-delimited matrices as its input, like [this one](https://www.dropbox.com/s/phk7uk87izb5efu/mESC_Chr16.txt?dl=0). See input options below: 
+
+## Hi-C Pro
+
+Within the "data" section of the Hi-C Pro "hic_results" folder, there are validPairs files containing filtered reads for each data replicate processed in the format below. Because dcHiC learns parameters from replicates, it needs these validPairs interactions (not the allValidPairs). 
+
+```bash
+read name / chr_reads1 / pos_reads1 / strand_reads1 / chr_reads2 / pos_reads2 / strand_reads2 
+```
+
+You will further see in the "matrix" section of the "hic_results" directory that there are sparse matrices and their corresponding bed files. 
+
+### Option 1: Processing Through R (Sparse matrix + bed file) 
+
+Using the "buildmatrix" function under the HiC-Pro utilities folder, first create the sparse matrix/bed files for each replicate's validPairs. 
+After doing this, you will need to run createMatrix.R, which requires an input text file for specifications. 
+It should be like the one below, with rows delimiting Hi-C profiles: the first column for matrices, the second for bed files, and the third for the file prefix.
+
+```bash
+/path/to/HMEC_Rep_1.matrix    /path/to/HMEC_Rep_1.bed    HMEC.1
+/path/to/HMEC_Rep_2.matrix    /path/to/HMEC_Rep_2.bed    HMEC.2
+/path/to/T47D_Rep_1.matrix    /path/to/T47D_Rep_1.bed    T47D.1
+... 
+```
+
+From here, run createMatrix.R. The first argument is the input text file, and the second is the user-desired name for a directory containing results. 
+
+```bash
+Rscript createMatrix.R input.txt CorrelationMatrices
+```
+
+The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that will be the input to dcHiC. 
+
+### Option 2: HOMER (Replicate validPairs) 
+
+For those familiar with HOMER, it can also be used to pre-process data with the following steps:
+
+1. Use the replicate validPairs and "makeTagDirectory" with the -HiCSummary option 
+2. Run "analyzeHiC" with the -bgonly option to create a background model (this can also be omitted as Step 3 will do it automatically)
+3. Run "runHiCpca.pl" with a few edits. If making a copy of the file, ensure that the functions "analyzeHiC" and "prepForR.pl" point to their original locations. If you want to save computational power, comment out the PCA step (as you will be performing MFA!) beyond the lines:
+```bash
+while ($id >= 0) {
+        $id = wait();
+}
+```
+
+Also remove "chrTmpFile2" in this line:
+```bash
+`rm -f "$rInputFile" "$chrTmpFile" "$chrTmpFile2"`;
+``` 
+
+The resulting files will have the extension "chr__.2.tmp." The complete command may look like this:
+```bash
+/path/to/makeTagDirectory heart_cardiac_myo.HiCPro -format HiCsummary /path/to/replicateValidPairs
+/path/to/analyzeHiC heart_cardiac_myo.HiCPro -res 100000 -bgonly
+/path/to/runHiCpca.pl heart_cardiac_myo.HiCPro heart_cardiac_myo.HiCPro -res 100000 -genome hg38 -pc 2
+``` 
+
+## _.cool_
+
+To process _.cool_ files, dcHiC first uses the cooler _dump_ feature to obtain the sparse matrix/bed file and then uses createMatrix.R as outlined above. 
+
+## _.hic_
+
+###
