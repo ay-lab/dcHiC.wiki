@@ -57,11 +57,29 @@ The resulting files will have the extension "chr__.2.tmp." The complete command 
 /path/to/analyzeHiC heart_cardiac_myo.HiCPro -res 100000 -bgonly
 /path/to/runHiCpca.pl heart_cardiac_myo.HiCPro heart_cardiac_myo.HiCPro -res 100000 -genome hg38 -pc 2
 ``` 
+## _.hic_
+
+To process _.hic_ files, dcHiC uses the native [https://github.com/aidenlab/juicer/wiki/Pearsons](Java JAR of Juicebox tools) (Java 8+) to perform calculations and merely does some reformatting in preprocess.py, whose arguments are shown below: 
+
+| Argument              | Meaning                 
+| --------------------- | ----------------------- |
+| **-input**            | The O/E contact matrix from Juicebox or the _.cool_ file (see below) 
+| **-mode**             | A number to specify processing mode: 1 for Juicebox input and 2 for _.cool_ input
+| **-genomeFile**       | Chromosome size files (two column tab-separated file with chromosomes and their sizes; see [https://www.dropbox.com/sh/b8arrl7tzl1nzc3/AABV-1kSy93dB32peZ0ocfd4a?dl=0](this dropbox) for examples)
+| **-res**              | Resolution of processing (i,e. 100000)
+| **-chr**              | The chromosome being processed (only required for _.hic_ input)
+
+To run, follow appropriate steps to run O/E correlation matrix processing (tip: add a -p for resolutions higher than 500kb). 
+
+```bash
+java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.txt -p 
+python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -chr 3
+```
 
 ## _.cool_
 
-To process _.cool_ files, dcHiC first uses the cooler _dump_ feature to obtain the sparse matrix/bed file and then uses createMatrix.R as outlined above. 
+To process _.cool_ files, dcHiC first uses the cooler _dump_ feature to obtain the sparse matrix/bed file. The data then should be run through preprocess.py for a minor adjustment and then createMatrix.R. 
 
-## _.hic_
+```bash
 
-###
+```
