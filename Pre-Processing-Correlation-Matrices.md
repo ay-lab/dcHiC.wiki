@@ -67,19 +67,19 @@ To process _.hic_ files, dcHiC uses the native [https://github.com/aidenlab/juic
 | **-mode**             | A number to specify processing mode: 1 for Juicebox input and 2 for _.cool_ input
 | **-genomeFile**       | Chromosome size files (two column tab-separated file with chromosomes and their sizes; see [https://www.dropbox.com/sh/b8arrl7tzl1nzc3/AABV-1kSy93dB32peZ0ocfd4a?dl=0](this dropbox) for examples)
 | **-res**              | Resolution of processing (i,e. 100000)
-| **-chr**              | The chromosome being processed (only required for _.hic_ input)
+| **-prefix**           | FOR OPTION 1: Enter chromosome of file (i,e, 'X' or '3'). FOR OPTION 2: Enter prefix of file you wish to run
 
 To run, follow appropriate steps to run O/E correlation matrix processing (tip: add a -p for resolutions higher than 500kb). 
 
 ```bash
-java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.txt -p 
-python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -chr 3
+java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.txt -p # pearsons_100Kb.txt is the O/E correlation of chr3
+python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
 ## _.cool_
 
-To process _.cool_ files, dcHiC first uses the cooler _dump_ feature to obtain the sparse matrix/bed file. The data then should be run through preprocess.py for a minor adjustment and then createMatrix.R. 
+To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the sparse matrix and uses the provided -genomeFile to produce a corresponding bed index file. Accepts .mcool and .cool.
 
 ```bash
-
+python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
