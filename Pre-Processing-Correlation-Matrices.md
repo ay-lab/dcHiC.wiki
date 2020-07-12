@@ -65,7 +65,7 @@ To process _.hic_ files, dcHiC uses the native Pearsons function of the [Java JA
 | --------------------- | ----------------------- |
 | **-input**            | The O/E contact matrix from Juicebox or the _.cool_ file (see below) 
 | **-mode**             | A number to specify processing mode: 1 for Juicebox input and 2 for _.cool_ input
-| **-genomeFile**       | Chromosome size files (two column tab-separated file with chromosomes and their sizes; see [https://www.dropbox.com/sh/b8arrl7tzl1nzc3/AABV-1kSy93dB32peZ0ocfd4a?dl=0](this dropbox) for examples)
+| **-genomeFile**       | Chromosome size files (two column tab-separated file with chromosomes and their sizes; see [this dropbox](https://www.dropbox.com/sh/b8arrl7tzl1nzc3/AABV-1kSy93dB32peZ0ocfd4a?dl=0) for examples)
 | **-res**              | Resolution of processing (i,e. 100000)
 | **-prefix**           | FOR OPTION 1: Enter chromosome of file (i,e, 'X' or '3'). FOR OPTION 2: Enter prefix of file you wish to run
 
