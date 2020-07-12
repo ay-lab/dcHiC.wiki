@@ -33,10 +33,10 @@ Create the cGSEA file:
 
 ## Running dcHiC and Visualization
 
-From there, we run dcHiC with the two chromosomes in parallel (will require > 2 GB of RAM).
+From there, we run dcHiC with the two chromosomes in sequence (will require > 2 GB of RAM).
  
 ```bash
-python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -parallel 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -signAnalysis gc -cGSEA cgsea.txt 
+python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -signAnalysis gc -cGSEA cgsea.txt 
 ```
 
 This will produce all results specified in the documentation.
