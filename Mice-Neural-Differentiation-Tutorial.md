@@ -33,7 +33,7 @@ Create the cGSEA file:
 
 ## Running dcHiC and Visualization
 
-From there, we run dcHiC with the two chromosomes in sequence (will require > 2 GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. 
+From there, we run dcHiC with the two chromosomes in sequence (will require > 4 GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. You can download goldenpathData for both mice and human genomes [here](https://www.dropbox.com/sh/b9fh8mvkgbcugee/AABfzDQcF_Lt27TjfgrPswrta?dl=0).
  
 ```bash
 python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -signAnalysis gc -cGSEA cgsea.txt 
