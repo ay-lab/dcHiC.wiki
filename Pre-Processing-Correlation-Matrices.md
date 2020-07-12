@@ -59,7 +59,7 @@ The resulting files will have the extension "chr__.2.tmp." The complete command 
 ``` 
 ## _.hic_
 
-To process _.hic_ files, dcHiC uses the native [https://github.com/aidenlab/juicer/wiki/Pearsons](Java JAR of Juicebox tools) (Java 8+) to perform calculations and merely does some reformatting in preprocess.py, whose arguments are shown below: 
+To process _.hic_ files, dcHiC uses the native Pearsons function of the [Java JAR of Juicebox tools](https://github.com/aidenlab/juicer/wiki/Pearsons) to perform calculations and merely does some reformatting in preprocess.py, whose arguments are shown below: 
 
 | Argument              | Meaning                 
 | --------------------- | ----------------------- |
