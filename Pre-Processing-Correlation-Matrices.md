@@ -89,4 +89,6 @@ To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the spa
 python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
 
+### NOTE: If your .cool/.mcool file is only covers certain chromosome(s), change the -genomeFile so that it only specifies those.
+
 #### After obtaining the sparse matrices, use createMatrix.R as specified above. 
