@@ -1,7 +1,7 @@
 # Mice Neural Differentiation Tutorial
 This is a quick tutorial on running dcHiC with neural differentiation data from "Multiscale 3D Genome Rewiring During Mice Neural Development," a [2017 paper](https://www.cell.com/cell/pdf/S0092-8674(17)31137-6.pdf) from _Bonev, et al._ It will cover all steps, including HMFA/differential calling, cGSEA, and visualization. 
 
-First, download some sample pre-processed data from [this Dropbox link](https://www.dropbox.com/sh/jq5jrnx0kkyerm6/AACogCsAzlxaqh6LoIsn4D2fa?dl=0). This contains 100kb data for two replicates for chromosomes 16 and 17, the gene set GMT file, and LaminB data for mESC/NPC. Also download the goldenPath GC/TSS data for eigenvector alignment [here](https://www.dropbox.com/sh/48rjs73sou8c0kv/AACR9n3JwKoFRS4LH4u2O473a?dl=0). 
+First, download some sample pre-processed data from [this Dropbox link](https://www.dropbox.com/sh/jq5jrnx0kkyerm6/AACogCsAzlxaqh6LoIsn4D2fa?dl=0). This contains 100kb data for two replicates for chromosomes 16 and 17, the gene set GMT file, the gene position bed file, and LaminB data for mESC/NPC. Also download the goldenPath GC/TSS data for eigenvector alignment [here](https://www.dropbox.com/sh/48rjs73sou8c0kv/AACR9n3JwKoFRS4LH4u2O473a?dl=0). 
 
 ## Initial Steps
 First, make sure your environment contains all of the necessary pre-requisite packages, and that you've cloned the code repository to a directory. Create a separate repository to run everything. In there: 
