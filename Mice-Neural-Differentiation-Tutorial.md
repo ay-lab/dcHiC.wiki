@@ -29,11 +29,12 @@ Create the cGSEA file:
 ```bash
 1
 /path/to/MousePath_GO_gmt.gmt
+/path/to/mm10_gene_pos.bed
 ```
 
 ## Running dcHiC and Visualization
 
-From there, we run dcHiC with the two chromosomes in sequence (will require > 4 GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. You can download goldenpathData for both mice and human genomes [here](https://www.dropbox.com/sh/b9fh8mvkgbcugee/AABfzDQcF_Lt27TjfgrPswrta?dl=0).
+From there, we run dcHiC with the two chromosomes in sequence (will require 4+ GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. You can download goldenpathData for both mice and human genomes [here](https://www.dropbox.com/sh/b9fh8mvkgbcugee/AABfzDQcF_Lt27TjfgrPswrta?dl=0).
  
 ```bash
 python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -signAnalysis gc -cGSEA cgsea.txt 
@@ -55,7 +56,7 @@ NPC_LaminB1_mm10.10Kb.bedGraph                     NPC_LaminB1    lamin
 Using this, run:
 
 ```bash
-Rscript /path/to/igvtrack.r mm10 visualization.txt 
+Rscript /path/to/igvtrack.r mm10 visualization.txt
 ```
 ## Results
 
