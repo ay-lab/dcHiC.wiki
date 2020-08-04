@@ -31,7 +31,7 @@ From here, run createMatrix.R. The first argument is the input text file, and th
 Rscript createMatrix.R input.txt CorrelationMatrices
 ```
 
-#### The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2."  
+#### The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2" when running dchic.py.  
 
 ### Option 2: HOMER (Replicate validPairs) 
 
@@ -58,7 +58,7 @@ The resulting files will have the extension "chr__.2.tmp." The complete command 
 /path/to/runHiCpca.pl heart_cardiac_myo.HiCPro heart_cardiac_myo.HiCPro -res 100000 -genome hg38 -pc 2
 ``` 
 
-#### After HOMER processing, these files are ready to use in dcHiC. Be sure to specify "-input 1" in program arguments. 
+#### After HOMER processing, these files are ready to use in dcHiC. Be sure to specify "-input 1" in dchic.py program arguments. 
 
 ## _.hic_
 
@@ -79,7 +79,7 @@ java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.
 python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
-#### After preprocess.py, this matrix is ready to use in dcHiC. Be sure to specify "-input 2." 
+#### After preprocess.py, this matrix is ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. 
 
 ## _.cool_
 
@@ -89,6 +89,6 @@ To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the spa
 python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
 
-### NOTE: If your .cool/.mcool file is only covers certain chromosome(s), change the -genomeFile so that it only specifies those.
+### NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those.
 
 #### After obtaining the sparse matrices, use createMatrix.R as specified above. 
