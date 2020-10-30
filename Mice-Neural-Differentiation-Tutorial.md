@@ -1,5 +1,5 @@
 # Mice Neural Differentiation Tutorial
-This is a quick tutorial on running dcHiC with neural differentiation data from "Multiscale 3D Genome Rewiring During Mice Neural Development," a [2017 paper](https://www.cell.com/cell/pdf/S0092-8674(17)31137-6.pdf) from _Bonev, et al._ It will cover all steps, including HMFA/differential calling, cGSEA, and visualization. 
+This is a quick tutorial on running dcHiC with neural differentiation data from "Multiscale 3D Genome Rewiring During Mice Neural Development," a [2017 paper](https://www.cell.com/cell/pdf/S0092-8674(17)31137-6.pdf) from _Bonev, et al._ It will cover all steps, including HMFA, differential calling and visualization. 
 
 First, download some sample pre-processed data from [this Dropbox link](https://www.dropbox.com/sh/jq5jrnx0kkyerm6/AACogCsAzlxaqh6LoIsn4D2fa?dl=0). This contains 100kb data for two replicates for chromosomes 16 and 17, the gene set GMT file, the gene position bed file, and LaminB data for mESC/NPC. Also download the goldenPath GC/TSS data for eigenvector alignment [here](https://www.dropbox.com/sh/48rjs73sou8c0kv/AACR9n3JwKoFRS4LH4u2O473a?dl=0). 
 
@@ -24,20 +24,12 @@ Create the chr.txt file:
 17
 ```
 
-Create the cGSEA file:
-
-```bash
-1
-/path/to/MousePath_GO_gmt.gmt
-/path/to/mm10_gene_pos.bed
-```
-
 ## Running dcHiC and Visualization
 
-From there, we run dcHiC with the two chromosomes in sequence (will require 4+ GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. You can download goldenpathData for both mice and human genomes [here](https://www.dropbox.com/sh/b9fh8mvkgbcugee/AABfzDQcF_Lt27TjfgrPswrta?dl=0).
+From there, we run dcHiC with the two chromosomes in sequence (will require 4+ GB of RAM). Be sure to change the paths to dchic.py and the mm10_goldenpathData. Also be sure to have the blacklist from our repository. You can download goldenpathData for both mice and human genomes [here](https://www.dropbox.com/sh/b9fh8mvkgbcugee/AABfzDQcF_Lt27TjfgrPswrta?dl=0).
  
 ```bash
-python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -signAnalysis gc -cGSEA cgsea.txt 
+python /path/to/dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -alignData /path/to/mm10_goldenpathData -genome mm10 -blacklist mm10blacklist_sorted.bed
 ```
 
 This will produce all results specified in the documentation.
