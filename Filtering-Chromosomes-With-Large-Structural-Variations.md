@@ -2,7 +2,7 @@
 
 Structural variations, like translocations and chromothripsis, can cause issues with quantifying matrix covariance and thus compartment calls. We attempt to quantify the "amount" of structural variation by measuring relative hotspots of interactions off-diagonal. To that end, we created a z-score-type measure named "SVscore." dcHiC automatically filters samples from a particular chromosome with SVscore > 1 (although this threshold can easily be changed).
 
-To get SVscores, use the svscore.r script. Before using it, be sure to have the _ice_ python file defined in the same directory or in your path. There are two arguments to the script. First, a tab-delimited input file of sparse matrices and bed files, like this (see [this page](https://github.com/ay-lab/dcHiC/wiki/Pre-Processing-Correlation-Matrices) for creation): 
+To get SVscores, use the svscore.r script. Before using it, be sure to have the _ice_ python file defined in the same directory or in your path with all necessary [dependencies](https://github.com/hiclib/iced). There are two arguments to the script. First, a tab-delimited input file of sparse matrices and bed files, like this (see [this page](https://github.com/ay-lab/dcHiC/wiki/Pre-Processing-Correlation-Matrices) for creation): 
 
 ```bash
 file    name    prefix
