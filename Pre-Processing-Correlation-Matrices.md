@@ -62,7 +62,7 @@ python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt 
 
 ##### NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. 
 
-### HOMER
+## HOMER
 
 For those familiar with HOMER, it can also be quickly repurposed to pre-process O/E matrices to use in dcHiC. 
 
