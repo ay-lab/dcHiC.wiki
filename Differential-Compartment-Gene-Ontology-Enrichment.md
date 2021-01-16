@@ -1,12 +1,12 @@
 # Enriched Gene Ontologies 
 
-Significant differential compartment changes directly reflect biological changes. To utilize this, we provide a single-command utility with a broad set of features to perform experiment and experiment-group specific GO enrichment. It extracts significant biological relationships from compartment changes alone. The core idea is a three step process:
+Significant differential compartment changes directly reflect biological changes. To utilize this, we provide a utility with a broad set of features to perform experiment and experiment-group specific GO enrichment. It extracts significant biological relationships from compartment changes alone. The core idea is a three step process:
 
 1) Using MFA-normalized, comparable PC values, identify bins where specific cell line(s) have PC values that are up/down-regulated compared to others. 
 2) Overlap these with significant differential bins (as identified by dcHiC) and find all genes.
 3) Using ToppGene's web API, use these genes to perform GO enrichment. 
 
-All of this can be run using gofilter.py. There are a few user options: 
+All of this can be run in one step using gofilter.py. Results will be output in a tab-delimited text file. There are a few user options: 
 
 ### Configuration
 
@@ -78,6 +78,8 @@ NPC,CN
 ```bash
 python gofilter.py -config config.txt -genome mm10 -geneBed /path/to/mm10_gene_pos.bed -runOption 1 -outprefix mESC_direction -orientation 1 -dir /path/to/Directory -diffcompt /path/to/Differential_Compartments.bedGraph 
 ```
+
+Look for a final file titled "GO_mESC_direction.txt" that will have GO results in a tab-delimited format.
 
 If instead interested in neuronal-specific genes, you might want to look at genes in differential compartments where NPC and CN are both positive and have greater compartment values than mESC. In that case, the configuration file would look like this:
 ```bash
