@@ -12,9 +12,9 @@ read name / chr_reads1 / pos_reads1 / strand_reads1 / chr_reads2 / pos_reads2 / 
 
 You will further see in the "matrix" section of the "hic_results" directory that there are sparse matrices and their corresponding bed files. 
 
-Using the "buildmatrix" executable (cpp [here](https://github.com/nservant/HiC-Pro/blob/master/scripts/src/build_matrix.cpp)) under the HiC-Pro utilities folder, first create the sparse matrix/bed files for each replicate's validPairs. After doing this, you will need to run createMatrix.R, which requires an input text file for specifications. 
+Using the "build_matrix" executable (cpp [here](https://github.com/nservant/HiC-Pro/blob/master/scripts/src/build_matrix.cpp)) under the HiC-Pro utilities folder, first create the sparse matrix/bed files for each replicate's validPairs. After doing this, you will need to run createMatrix.R, which requires an input text file for specifications. 
 
-It should be like the one below, with rows delimiting Hi-C profiles: the first column for matrices, the second for bed files, and the third for the file prefix.
+It should be like the one below, with rows delimiting Hi-C profiles: the first column for matrices, the second for bed files, and the third for the file prefix. All matrices should be created from raw Hi-C data without any normalization (KR, etc.). 
 
 ```bash
 /path/to/HMEC_Rep_1.matrix    /path/to/HMEC_Rep_1.bed    HMEC.1
