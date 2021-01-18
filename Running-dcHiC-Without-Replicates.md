@@ -8,7 +8,9 @@ MCF7  MCF7    /path/to/MCF7
 MCF10 MCF10   /path/to/MCF10
 ```
 
-When running the application, specify the replicate parameters (for differential calling) using the -repParams option. These parameters are pre-trained using gold-standard datasets and can be found under "files":
+When running the application, specify the replicate parameters (for differential calling) using the -repParams option. The sample replicate parameter files for human datasets were created using Tier 1 ENCODE GM12878 and HMEC datasets for human samples/ The mice replicate parameter files were created using gold standard mice neural differentiation data (the same as that in our <a href = "https://github.com/ay-lab/dcHiC/wiki/Mice-Neural-Differentiation-Tutorial">tutorial</a>). 
+
+The final command might look like this:
 
 ```bash
 python dchic.py -res 100000 -inputFile input.txt -chrFile chr.txt -input 2 -parallel 4 -genome mm10 -alignData /path/to/mm10_goldenPathData -repParams miceparams.txt -blacklist mm10blacklist_sorted.bed 
