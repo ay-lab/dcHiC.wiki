@@ -2,7 +2,7 @@
 
 Significant differential compartment changes directly reflect biological changes. To utilize this, we provide a utility with a broad set of features to perform experiment and experiment-group specific GO enrichment. It extracts significant biological relationships from compartment changes alone. The core idea is a three step process:
 
-1) Using MFA-normalized, comparable PC values, identify bins where specific cell line(s) have PC values that are up/down-regulated compared to others. 
+1) Using MFA-normalized, comparable PC values, identify bins where specific cell line(s) have PC values that are comparatively greater/less than the others (different run modes explained below). 
 2) Overlap these with significant differential bins (as identified by dcHiC) and find all genes.
 3) Using ToppGene's web API, use these genes to perform GO enrichment. 
 
@@ -12,7 +12,9 @@ All of this can be run in one step using gofilter.py. Results will be output in 
 
 In a cohort of cell lines, you can examine biological processes based on compartment changes in one specific cell line or in a group of cell lines. Determining the comparison configuration—which cell line(s) to examine—is the first step.
 
-This is done with a two-line configuration file, where the first line contains experiment(s) you specifically wish to examine and the second line contains all others (comma-separated). For instance, let's say you want to compare five different cell lines: A, B, C, D, and E. If you want to see A-specific biological processes, this is the configuration file:  
+This is done with a two-line configuration file, where the first line contains experiment(s) you specifically wish to examine and the second line contains all others (comma-separated). **These should be the same as those in the dcHiC -inputFile**. 
+
+For instance, let's say you want to compare five different cell lines: A, B, C, D, and E. If you want to see A-specific biological processes, this is the configuration file:  
 
 ```bash
 A
