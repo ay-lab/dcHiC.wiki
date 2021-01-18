@@ -4,7 +4,7 @@ When performing compartment analysis on Hi-C datasets, the first step is to obta
 
 ## Hi-C Pro
 
-Within the "data" section of the Hi-C Pro "hic_results" folder, there are validPairs files containing filtered reads for each data replicate processed in the format below. Because dcHiC learns parameters from replicates, it needs these validPairs interactions (not the allValidPairs). 
+Within the "data" section of the Hi-C Pro "hic_results" folder, there are validPairs files containing filtered reads for each data replicate processed in the format below. Because dcHiC learns parameters from replicates, it needs these validPairs interactions. These are not the allValidPairs, except possibly in [cases](https://github.com/ay-lab/dcHiC/wiki/Running-dcHiC-Without-Replicates) of running dcHiC without replicates. 
 
 ```bash
 read name / chr_reads1 / pos_reads1 / strand_reads1 / chr_reads2 / pos_reads2 / strand_reads2 
@@ -29,7 +29,7 @@ From here, run createMatrix.R. The first argument is the input text file, and th
 Rscript createMatrix.R input.txt CorrelationMatrices
 ```
 
-##### The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2" when running dchic.py.  
+#### The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2" when running dchic.py.  
 
 ## _.hic_
 
@@ -50,7 +50,7 @@ java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.
 python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
-##### After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. 
+#### After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. 
 
 ## _.cool_
 
@@ -60,7 +60,7 @@ To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the spa
 python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
 
-##### NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. 
+#### NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. 
 
 ## HOMER
 
