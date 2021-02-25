@@ -52,6 +52,6 @@ Rscript /path/to/igvtrack.r mm10 visualization.txt
 ```
 ## Results
 
-For a quick check, your visualization results should match [the chr16/chr17 results here](https://dchic-viz.imfast.io/mice_multiComparison.html). This web file also has RNA-Seq TPM values.  
+For a quick check, your visualization results should match [the chr16/chr17 results here](https://ay-lab.github.io/dcHiC/html/dchic_homer.html). This web file also has RNA-Seq TPM values.  
 
 You may also check the ~45-50 mb region of mESC to NPC/CN, where there is a [well-documented](https://www.cell.com/cell/pdf/S0092-8674(18)31561-7.pdf) compartment change of the Dppa4 gene domain. This gene, one associated with STEM-cell pluripotency, should be in the A compartment in mESC's and in the B compartment elsewhere. 
