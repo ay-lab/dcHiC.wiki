@@ -194,7 +194,7 @@ From here, run createMatrix.R. The first argument is the input text file, and th
 Rscript createMatrix.R input.txt CorrelationMatrices
 ```
 
-#### The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2" when running dchic.py.  
+The resulting directory will contain a directory for each prefix (like "HMEC.1_mat") with ".matrix" files that are ready to use in dcHiC. Be sure to specify "-input 2" when running dchic.py.  
 
 ## _.hic_
 
@@ -215,7 +215,7 @@ java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.
 python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
-#### After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. 
+**After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. **
 
 ## _.cool_
 
@@ -225,7 +225,7 @@ To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the spa
 python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
 
-#### NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. 
+**NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. **
 
 ## HOMER
 
@@ -251,7 +251,7 @@ The resulting O/E files will have the extension "chr__.2.tmp." The complete comm
 /path/to/runHiCpca.pl mESC_out mESC_VP -res 100000 -genome mm10 -pc 2
 ``` 
 
-#### After HOMER processing, these files are ready to use in dcHiC. Be sure to specify "-input 1" in dchic.py program arguments. 
+**After HOMER processing, these files are ready to use in dcHiC. Be sure to specify "-input 1" in dchic.py program arguments. **
 
 
 
