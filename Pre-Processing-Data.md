@@ -1,6 +1,6 @@
 dcHiC accepts sparse matrix/bed pairings as its default input, although other formats can be converted. See below for *.cool* support. 
 
-##.cool
+## .cool
 
 To process .cool files, dcHiC uses the cooler dump feature to obtain the sparse matrix and uses the provided -genomeFile to produce a corresponding bed index file. It accepts .mcool and .cool, and the resulting data can be processed into O/E matrices with createMatrix.R.
 
