@@ -212,7 +212,7 @@ To run, follow appropriate steps to run O/E correlation matrix processing (Using
 
 ```bash
 java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.txt -p # pearsons_100Kb.txt is the O/E correlation of chr3
-python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
+python preprocessing.py -input pearsons_100kb.txt -mode 2 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
 **After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. **
