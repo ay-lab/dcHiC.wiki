@@ -212,7 +212,7 @@ To run, follow appropriate steps to run O/E correlation matrix processing (Using
 
 ```bash
 java -jar juicer_tools.jar pearsons NONE hicfile.hic 3 BP 100000 pearsons_100Kb.txt -p # pearsons_100Kb.txt is the O/E correlation of chr3
-python preprocessing.py -input pearsons_100kb.txt -mode 2 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
+python preprocessing.py -input pearsons_100kb.txt -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix 3 
 ```
 
 **After preprocess.py, O/E matrices are ready to use in dcHiC. Be sure to specify "-input 2" in dchic.py arguments. **
@@ -222,7 +222,7 @@ python preprocessing.py -input pearsons_100kb.txt -mode 2 -genomeFile hg38sizes.
 To process _.cool_ files, dcHiC uses the cooler _dump_ feature to obtain the sparse matrix and uses the provided -genomeFile to produce a corresponding bed index file. It accepts .mcool and .cool, and the resulting data can be processed into O/E matrices with createMatrix.R.
 
 ```bash
-python preprocessing.py -input coolfile.mcool -mode 1 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
+python preprocessing.py -input coolfile.mcool -mode 2 -genomeFile hg38sizes.txt -res 100000 -prefix coolfile
 ```
 
 **NOTE: If your .cool/.mcool file only covers certain chromosome(s), change the -genomeFile so that it only specifies those. **
